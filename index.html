@@ -1,208 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Wifi-Setup</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="icon.png">
-    <meta name="theme-color" content="#020617">
-    
-    <style>
-        :root {
-            --bg: #020617; 
-            --blue: #00d4ff;
-            --btn-grad: linear-gradient(135deg, #007bff 0%, #00d4ff 100%);
-            --orange: #ff8c00;
-            --green: #32cd32;
-        }
-
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        
-        body, html {
-            margin: 0; padding: 0; 
-            height: 100%; width: 100%;
-            background-color: var(--bg); 
-            color: white;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            display: flex; flex-direction: column; 
-            align-items: center; justify-content: center;
-            overflow: hidden;
-        }
-
-        .ambient-glow {
-            position: absolute; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, rgba(0, 212, 255, 0.07) 0%, transparent 80%);
-            z-index: -1;
-        }
-
-        .wrapper {
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            width: 100%; max-width: 400px; padding: 20px;
-            text-align: center;
-        }
-
-        .icon-frame {
-            width: 40vw; height: 40vw;
-            max-width: 160px; max-height: 160px;
-            border-radius: 50%;
-            border: 2px solid var(--blue);
-            box-shadow: 0 0 25px var(--blue), inset 0 0 15px rgba(0, 212, 255, 0.3);
-            display: flex; justify-content: center; align-items: center;
-            margin-bottom: 20px;
-            background: rgba(0, 212, 255, 0.05);
-            overflow: hidden;
-            animation: float 4s infinite ease-in-out;
-        }
-
-        .icon-frame img { width: 100%; height: 100%; object-fit: cover; }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        h1 { 
-            font-size: clamp(22px, 7vw, 28px);
-            letter-spacing: 3px; 
-            text-transform: uppercase; margin: 0; 
-            text-shadow: 0 0 15px var(--blue); font-weight: 800;
-        }
-
-        .sub { font-size: 13px; opacity: 0.6; margin-bottom: 40px; letter-spacing: 1px;}
-
-        .btn-outer { position: relative; display: inline-flex; }
-        
-        .scan-btn {
-            width: 35vw; height: 35vw;
-            max-width: 150px; max-height: 150px;
-            border-radius: 50%;
-            background: var(--btn-grad);
-            border: none; color: white; 
-            font-size: clamp(18px, 5vw, 22px); 
-            font-weight: 900;
-            cursor: pointer; 
-            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.4);
-            text-transform: uppercase; transition: 0.3s; 
-            z-index: 5; position: relative;
-        }
-
-        .scan-btn:active { transform: scale(0.9); box-shadow: 0 5px 20px var(--blue); }
-
-        .pulse {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            border-radius: 50%; border: 2px solid var(--blue);
-            animation: ripple 2s infinite; pointer-events: none;
-        }
-
-        @keyframes ripple {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(1.6); opacity: 0; }
-        }
-
-        #status { margin-top: 25px; font-size: 14px; color: var(--blue); font-weight: bold; min-height: 20px;}
-        
-        #installApp {
-            display: none; margin-top: 25px; 
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--blue); color: var(--blue);
-            padding: 12px 25px; border-radius: 30px; cursor: pointer; 
-            font-weight: bold; text-transform: uppercase; font-size: 11px;
-        }
-
-        /* Credentials Box Added */
-        .cred-box { width: 100%; max-width: 290px; margin-top: 25px; padding: 10px; border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 10px; }
-        .cred-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-        .cred-val { color: var(--blue); font-family: monospace; font-weight: bold; }
-        .copy-btn { padding: 2px 8px; font-size: 10px; background: transparent; color: var(--blue); border: 1px solid var(--blue); border-radius: 3px; cursor: pointer; }
-
-        footer {
-            position: absolute; bottom: 30px; width: 100%; text-align: center;
-            font-size: 13px; font-weight: 800;
-            background: linear-gradient(90deg, var(--orange), var(--green));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.5));
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#020617">
+  <meta name="description" content="Apne Wi-Fi router ka local admin page kholne ke liye gateway address enter karein.">
+  <title>Wi-Fi Setup</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    :root { color-scheme: dark; --bg:#020617; --panel:#0b1224; --blue:#00d4ff; --muted:#aab7ca; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html { min-height:100%; background:var(--bg); }
+    body { min-height:100vh; min-height:100dvh; margin:0; padding:16px; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 0%,#08213b 0,var(--bg) 62%); color:#f8fafc; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(100%,440px); padding:clamp(18px,5vw,28px); border:1px solid #16344c; border-radius:20px; background:rgba(11,18,36,.96); box-shadow:0 20px 70px #0008; }
+    header { margin-bottom:22px; text-align:center; }
+    .brand { display:inline-flex; align-items:center; gap:9px; margin-bottom:8px; color:var(--blue); font-size:13px; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
+    .brand-mark { width:10px; height:10px; border-radius:50%; background:var(--blue); box-shadow:0 0 14px var(--blue); }
+    h1 { margin:0; font-size:clamp(25px,7vw,32px); line-height:1.15; }
+    .intro { margin:9px 0 0; color:var(--muted); font-size:14px; line-height:1.5; }
+    .section-title { margin:0 0 8px; font-size:14px; font-weight:750; }
+    label { display:block; margin-bottom:8px; font-size:14px; font-weight:700; }
+    input { width:100%; min-height:52px; padding:12px 14px; border:1px solid #34516a; border-radius:11px; background:#050b18; color:#fff; font:16px system-ui,sans-serif; }
+    input:focus { outline:2px solid var(--blue); outline-offset:2px; }
+    .primary { width:100%; min-height:52px; margin-top:12px; border:0; border-radius:11px; background:linear-gradient(135deg,#0877ed,var(--blue)); color:#00111b; font:700 16px system-ui,sans-serif; cursor:pointer; }
+    .primary:active { transform:scale(.985); }
+    .quick { margin-top:20px; }
+    .suggestions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .candidate { min-height:42px; padding:8px; border:1px solid #29445c; border-radius:9px; background:#101b2c; color:#d8f8ff; font:14px ui-monospace,monospace; cursor:pointer; }
+    .candidate:hover,.candidate:focus-visible { border-color:var(--blue); }
+    #status { min-height:21px; margin:12px 0 0; color:var(--blue); font-size:13px; line-height:1.5; }
+    .note { margin-top:16px; padding:12px; border:1px solid #5b421e; border-radius:10px; background:#241b12; color:#f4dfb8; font-size:12px; line-height:1.5; }
+    footer { margin-top:16px; color:#8492a8; text-align:center; font-size:11px; }
+    @media (max-height:700px) { body { padding:10px; } main { padding:16px; } header { margin-bottom:14px; } .quick { margin-top:14px; } .note { margin-top:12px; padding:9px; } footer { margin-top:10px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
 </head>
 <body>
+  <main>
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Router helper</div>
+      <h1>Wi-Fi Setup</h1>
+      <p class="intro">Apne router ka local gateway address enter karein. Yeh page mobile screen par ek compact view mein fit hone ke liye banaya gaya hai.</p>
+    </header>
 
-    <div class="ambient-glow"></div>
+    <form id="gatewayForm">
+      <label for="gateway">Gateway / router IP</label>
+      <input id="gateway" name="gateway" type="text" inputmode="decimal" autocomplete="off" placeholder="Misal: 192.168.1.1" aria-describedby="status" required>
+      <button class="primary" type="submit">Router page kholen</button>
+    </form>
 
-    <div class="wrapper">
-        <div class="icon-frame">
-            <img src="icon.png" alt="Wifi Icon">
-        </div>
+    <section class="quick" aria-labelledby="quickTitle">
+      <h2 class="section-title" id="quickTitle">Aam local addresses — tap karke select karein</h2>
+      <div class="suggestions">
+        <button class="candidate" type="button" data-ip="192.168.1.1">192.168.1.1</button>
+        <button class="candidate" type="button" data-ip="192.168.0.1">192.168.0.1</button>
+        <button class="candidate" type="button" data-ip="192.168.100.1">192.168.100.1</button>
+        <button class="candidate" type="button" data-ip="10.0.0.1">10.0.0.1</button>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite">System ready — apne router ka IP enter karein.</p>
 
-        <h1>Wifi-Setup</h1>
-        <div class="sub">Mobile Gateway Control</div>
+    <aside class="note"><strong>Auto scan ki haqeeqat:</strong> Mobile browser ko Wi-Fi gateway address read karne ya local network scan karne ki reliable permission nahi hoti. Is liye button aapke diye hue address ko kholta hai—yeh automatic scanner nahi. Gateway phone ki Wi-Fi network details ya router label par check karein. Sirf apne/authorized router par use karein.</aside>
+    <footer>Router login details yahan store ya guess nahi ki jatin.</footer>
+  </main>
 
-        <a id="gatewayLink" href="http://192.168.100.1" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-flex;">
-            <div class="btn-outer">
-                <div class="pulse"></div>
-                <button class="scan-btn" type="button" onclick="startScan(event)">Scan</button>
-            </div>
-        </a>
+  <script>
+    const input = document.getElementById('gateway');
+    const status = document.getElementById('status');
 
-        <div id="status">System Ready</div>
-        
-        <button id="installApp">Install App Instantly</button>
+    document.querySelectorAll('.candidate').forEach((button) => {
+      button.addEventListener('click', () => {
+        input.value = button.dataset.ip;
+        status.textContent = `${button.dataset.ip} select ho gaya. Router page kholne ke liye button dabayein.`;
+        input.focus();
+      });
+    });
 
-        <div class="cred-box">
-            <div class="cred-row"><span class="cred-val">telecomadmin</span> <button class="copy-btn" onclick="copyV('telecomadmin')">Copy</button></div>
-            <div class="cred-row"><span class="cred-val">admintelecom</span> <button class="copy-btn" onclick="copyV('admintelecom')">Copy</button></div>
-            <div class="cred-row"><span class="cred-val">root</span> <button class="copy-btn" onclick="copyV('root')">Copy</button></div>
-            <div class="cred-row"><span class="cred-val">adminHW</span> <button class="copy-btn" onclick="copyV('adminHW')">Copy</button></div>
-        </div>
-    </div>
+    function isPrivateIPv4(value) {
+      const parts = value.trim().split('.');
+      if (parts.length !== 4 || parts.some((part) => !/^\d{1,3}$/.test(part) || Number(part) > 255)) return false;
+      const [a, b] = parts.map(Number);
+      return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
+    }
 
-    <footer>Copyright 2026@ Create by Kamran Khan</footer>
+    document.getElementById('gatewayForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const ip = input.value.trim();
+      if (!isPrivateIPv4(ip)) {
+        status.textContent = 'Valid private IPv4 address dein, misal 192.168.1.1.';
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      status.textContent = `${ip} ko naye tab mein khola ja raha hai.`;
+      window.open(`http://${ip}/`, '_blank', 'noopener,noreferrer');
+    });
 
-    <script>
-        async function startScan(event) {
-            const st = document.getElementById('status');
-            const targetLink = document.getElementById('gatewayLink');
-            st.innerText = "🚀 Running Scan...";
-            try {
-                const ip = await detectIP();
-                const gateway = ip.split('.').slice(0, 3).join('.') + '.1';
-                st.innerHTML = `<span style="color:#32cd32">✅ SUCCESS: ${gateway}</span>`;
-                targetLink.href = `http://${gateway}`;
-            } catch (e) {
-                st.innerText = "Redirecting: 192.168.100.1";
-                targetLink.href = "http://192.168.100.1";
-            }
-        }
-
-        function detectIP() {
-            return new Promise((res) => {
-                const pc = new RTCPeerConnection();
-                pc.createDataChannel("");
-                pc.createOffer().then(pc.setLocalDescription.bind(pc));
-                pc.onicecandidate = (i) => {
-                    if (!i || !i.candidate) return;
-                    const m = /([0-9]{1,3}(\.[0-9]{1,3}){3})/.exec(i.candidate.candidate);
-                    if (m) { pc.close(); res(m[1]); }
-                };
-                setTimeout(() => res("192.168.100.1"), 1500);
-            });
-        }
-
-        function copyV(t) { navigator.clipboard.writeText(t); }
-
-        let deferredPrompt;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault(); deferredPrompt = e;
-            document.getElementById('installApp').style.display = 'block';
-        });
-
-        document.getElementById('installApp').onclick = () => {
-            if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-        };
-
-        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
-    </script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
 </body>
-    </html>
-    
+</html>
