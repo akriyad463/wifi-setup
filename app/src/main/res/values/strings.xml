@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">WiFi Setup</string>
+    <string name="open_wifi_settings">Open Wi-Fi Settings</string>
+    <string name="status_ready">Ready to configure Wi-Fi</string>
+</resources>
