@@ -1,0 +1,21 @@
+{
+  "name": "Wifi-Setup",
+  "short_name": "WifiSet",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/akriyad463/wifi-setup/072d73cb0f6e1e9f3d02b8fc905a496792dddd68/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/akriyad463/wifi-setup/072d73cb0f6e1e9f3d02b8fc905a496792dddd68/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

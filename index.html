@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Wifi-Setup</title>
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/akriyad463/wifi-setup/072d73cb0f6e1e9f3d02b8fc905a496792dddd68/icon.png">
     <meta name="theme-color" content="#020617">
     
     <style>
@@ -139,6 +139,12 @@
             box-shadow: 0 0 12px rgba(0, 212, 255, 0.18);
         }
 
+        /* Credentials Box Added */
+        .cred-box { width: 100%; max-width: 290px; margin-top: 20px; padding: 10px; border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 10px; }
+        .cred-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .cred-val { color: var(--blue); font-family: monospace; font-weight: bold; }
+        .copy-btn { padding: 2px 8px; font-size: 10px; background: transparent; color: var(--blue); border: 1px solid var(--blue); border-radius: 3px; cursor: pointer; }
+
         footer {
             position: relative; z-index: 1;
             flex: 0 0 auto; margin-top: 16px; padding: 0 12px;
@@ -152,7 +158,7 @@
         @media (max-height: 680px) {
             .icon-frame { width: clamp(100px, 27vh, 140px); height: clamp(100px, 27vh, 140px); margin-bottom: 14px; }
             .sub { margin-bottom: 18px; }
-            #status { margin-top: 14px; }
+            #status, .cred-box { margin-top: 14px; }
             footer { margin-top: 12px; }
         }
     </style>
@@ -165,7 +171,7 @@
 
     <div class="wrapper">
         <div class="icon-frame">
-            <img src="icon.png" alt="Wifi Icon">
+            <img src="https://raw.githubusercontent.com/akriyad463/wifi-setup/072d73cb0f6e1e9f3d02b8fc905a496792dddd68/icon.png" alt="Wifi Icon">
         </div>
 
         <h1>Wifi-Setup</h1>
@@ -179,6 +185,13 @@
         </a>
 
         <div id="status">System Ready</div>
+
+        <div class="cred-box">
+            <div class="cred-row"><span class="cred-val">telecomadmin</span> <button class="copy-btn" onclick="copyV('telecomadmin')">Copy</button></div>
+            <div class="cred-row"><span class="cred-val">admintelecom</span> <button class="copy-btn" onclick="copyV('admintelecom')">Copy</button></div>
+            <div class="cred-row"><span class="cred-val">root</span> <button class="copy-btn" onclick="copyV('root')">Copy</button></div>
+            <div class="cred-row"><span class="cred-val">adminHW</span> <button class="copy-btn" onclick="copyV('adminHW')">Copy</button></div>
+        </div>
     </div>
 
     <footer>Copyright 2026@ Create by Kamran Khan</footer>
@@ -212,6 +225,8 @@
                 setTimeout(() => res("192.168.100.1"), 1500);
             });
         }
+
+        function copyV(t) { navigator.clipboard.writeText(t); }
 
         let deferredPrompt;
         window.addEventListener('beforeinstallprompt', (e) => {
